@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercice 3 - Flexbox</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ===== NAVBAR DEMO ===== */
+
+.navbar-demo{
+margin-top:15px;
+border-radius:14px;
+overflow:hidden;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:linear-gradient(135deg,#1d4ed8,#2563eb);
+color:white;
+}
+
+.logo{
+font-weight:bold;
+font-size:1.2rem;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+/* ===== CARDS DEMO ===== */
+
+.cards{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+.card-demo{
+flex:1;
+display:flex;
+flex-direction:column;
+padding:20px;
+background:white;
+border-radius:12px;
+border:1px solid #dbeafe;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.card-demo h3{
+margin-bottom:10px;
+}
+
+.card-demo p{
+margin-bottom:15px;
+}
+
+.card-link{
+margin-top:auto;
+display:inline-block;
+text-decoration:none;
+background:#1d4ed8;
+color:white;
+padding:10px 14px;
+border-radius:8px;
+transition:0.3s;
+}
+
+.card-link:hover{
+background:#0f172a;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container exercise-page">
+
+<a class="back-link" href="index.html">← Retour à l’accueil</a>
+
+
+<header class="hero">
+<h1>Exercice 3 : Flexbox</h1>
+<p>Barre de navigation et cartes de même hauteur</p>
+</header>
+
+
+
+<!-- ========================= -->
+<!-- PARTIE 3.1 NAVBAR -->
+<!-- ========================= -->
+
+<section class="card">
+
+<h2>3.1 Barre de navigation</h2>
+
+
+<div class="question-block">
+
+<p><strong>HTML donné :</strong></p>
+
+<pre><code>&lt;nav class="navbar"&gt;
+  &lt;div class="logo"&gt;MonSite&lt;/div&gt;
+  &lt;ul class="nav-links"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Services&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+</code></pre>
+
+</div>
+
+
+<div class="question-block">
+
+<p><strong>Solution CSS :</strong></p>
+
+<pre><code>
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.nav-links{
+display:flex;
+gap:20px;
+}
+</code></pre>
+
+</div>
+
+
+<div class="question-block">
+
+<p><strong>Résultat visuel :</strong></p>
+
+<div class="navbar-demo">
+
+<nav class="navbar">
+
+<div class="logo">MonSite</div>
+
+<ul class="nav-links">
+
+<li><a href="#">Accueil</a></li>
+
+<li><a href="#">Services</a></li>
+
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+<!-- ========================= -->
+<!-- PARTIE 3.2 CARDS -->
+<!-- ========================= -->
+
+<section class="card">
+
+<h2>3.2 Cartes de même hauteur</h2>
+
+
+<div class="question-block">
+
+<p><strong>HTML donné :</strong></p>
+
+<pre><code>&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Carte 1&lt;/h3&gt;
+    &lt;p&gt;Contenu court.&lt;/p&gt;
+    &lt;a href="#"&gt;En savoir plus&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Carte 2&lt;/h3&gt;
+    &lt;p&gt;Contenu beaucoup plus long...&lt;/p&gt;
+    &lt;a href="#"&gt;En savoir plus&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Carte 3&lt;/h3&gt;
+    &lt;p&gt;Contenu moyen.&lt;/p&gt;
+    &lt;a href="#"&gt;En savoir plus&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</div>
+
+
+
+<div class="question-block">
+
+<p><strong>Solution CSS :</strong></p>
+
+<pre><code>
+.cards{
+display:flex;
+gap:20px;
+}
+
+.card{
+display:flex;
+flex-direction:column;
+}
+
+.card-link{
+margin-top:auto;
+}
+</code></pre>
+
+</div>
+
+
+
+<div class="question-block">
+
+<p><strong>Résultat visuel :</strong></p>
+
+<div class="cards">
+
+<div class="card-demo">
+
+<h3>Carte 1</h3>
+
+<p>Contenu court.</p>
+
+<a href="#" class="card-link">En savoir plus</a>
+
+</div>
+
+
+<div class="card-demo">
+
+<h3>Carte 2</h3>
+
+<p>
+Contenu beaucoup plus long pour tester l'alignement vertical des boutons.
+</p>
+
+<a href="#" class="card-link">En savoir plus</a>
+
+</div>
+
+
+<div class="card-demo">
+
+<h3>Carte 3</h3>
+
+<p>Contenu moyen.</p>
+
+<a href="#" class="card-link">En savoir plus</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+</body>
+</html>

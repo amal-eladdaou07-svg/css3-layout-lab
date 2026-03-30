@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercice 6 - Variables CSS et thèmes</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== SYSTÈME DE VARIABLES ===== */
+    :root {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --card-bg: #ffffff;
+      --primary-color: #1d4ed8;
+      --border-color: #dbeafe;
+      --muted-color: #475569;
+    }
+
+    .theme-dark {
+      --bg-color: #0f172a;
+      --text-color: #f8fafc;
+      --card-bg: #1e293b;
+      --primary-color: #60a5fa;
+      --border-color: #334155;
+      --muted-color: #cbd5e1;
+    }
+
+    /* ===== DEMO ===== */
+    .themes-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .theme-demo {
+      background: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .theme-demo h3 {
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+
+    .theme-demo p {
+      color: var(--muted-color);
+      margin-bottom: 16px;
+    }
+
+    .theme-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .theme-button {
+      display: inline-block;
+      background: var(--primary-color);
+      color: white;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container exercise-page">
+    <a class="back-link" href="index.html">← Retour à l’accueil</a>
+
+    <header class="hero">
+      <h1>Exercice 6 : Variables CSS et thèmes</h1>
+      <p>Création d’un système de couleurs pour un thème clair et sombre</p>
+    </header>
+
+    <section class="card">
+      <h2>6.1 Système de couleurs</h2>
+
+      <div class="question-block">
+        <p><strong>Objectif :</strong></p>
+        <p>
+          Créer des variables CSS pour gérer facilement les couleurs d’un site
+          et permettre le changement entre un thème clair et un thème sombre.
+        </p>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Code CSS proposé :</strong></p>
+<pre><code>:root {
+  --bg-color: #f8fafc;
+  --text-color: #0f172a;
+  --card-bg: #ffffff;
+  --primary-color: #1d4ed8;
+  --border-color: #dbeafe;
+  --muted-color: #475569;
+}
+
+.theme-dark {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --card-bg: #1e293b;
+  --primary-color: #60a5fa;
+  --border-color: #334155;
+  --muted-color: #cbd5e1;
+}</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Exemple d’utilisation :</strong></p>
+<pre><code>.theme-demo {
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.theme-button {
+  background: var(--primary-color);
+}</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Explication :</strong></p>
+        <p>
+          Les variables CSS permettent de centraliser les couleurs dans un seul endroit.
+          Avec <code>:root</code>, on définit le thème clair par défaut.
+          Ensuite, la classe <code>.theme-dark</code> remplace les valeurs pour créer un thème sombre.
+          Cela facilite la maintenance du code et permet de changer rapidement l’apparence du site.
+        </p>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Résultat visuel :</strong></p>
+
+        <div class="themes-wrapper">
+          <div class="theme-demo">
+            <h3>Thème clair</h3>
+            <p>Ce bloc utilise les variables CSS du thème clair.</p>
+
+            <div class="theme-card">
+              Carte en thème clair avec fond blanc et texte sombre.
+            </div>
+
+            <a href="#" class="theme-button">Bouton clair</a>
+          </div>
+
+          <div class="theme-demo theme-dark">
+            <h3>Thème sombre</h3>
+            <p>Ce bloc utilise les variables CSS du thème sombre.</p>
+
+            <div class="theme-card">
+              Carte en thème sombre avec fond foncé et texte clair.
+            </div>
+
+            <a href="#" class="theme-button">Bouton sombre</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

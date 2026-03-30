@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercice 1 - TP CSS3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container exercise-page">
+    <a class="back-link" href="index.html">← Retour à l’accueil</a>
+
+    <header class="hero">
+      <h1>Exercice 1 : Sélecteurs et spécificité</h1>
+      <p>Correction détaillée</p>
+    </header>
+
+    <section class="card">
+      <h2>1.1 Sélecteurs</h2>
+
+      <div class="question-block">
+        <p><strong>1. Sélectionnez tous les liens dans la navigation</strong></p>
+        <pre><code>.main-nav a</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>2. Sélectionnez uniquement le lien actif</strong></p>
+        <pre><code>.main-nav a.active</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>3. Sélectionnez l'article qui a la classe featured</strong></p>
+        <pre><code>.post.featured</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>4. Sélectionnez le premier paragraphe de chaque article</strong></p>
+        <pre><code>article p:first-of-type</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>5. Sélectionnez les éléments li pairs</strong></p>
+        <pre><code>.main-nav li:nth-child(even)</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1.2 Spécificité</h2>
+
+      <div class="question-block">
+        <p><strong>Classement par spécificité croissante :</strong></p>
+        <pre><code>p
+.text
+p.text
+#main
+#main .text p</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Si deux règles ont la même spécificité :</strong></p>
+        <p>La dernière règle écrite dans le fichier CSS gagne.</p>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Pourquoi éviter !important ?</strong></p>
+        <p>Parce qu’il rend le CSS difficile à maintenir et casse la logique normale de priorité.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

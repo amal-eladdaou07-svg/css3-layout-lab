@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice 2 - Box Model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container exercise-page">
+
+<a class="back-link" href="index.html">← Retour à l’accueil</a>
+
+<header class="hero">
+<h1>Exercice 2 : Box Model</h1>
+<p>Compréhension du modèle de boîte CSS</p>
+</header>
+
+<section class="card">
+
+<h2>2.1 Comprendre le Box Model</h2>
+
+<div class="question-block">
+<p><strong>Largeur totale avec content-box :</strong></p>
+
+<pre><code>
+300 + (20×2) + (5×2) = 350px
+</code></pre>
+
+<p>Donc la largeur visible totale est : <strong>350px</strong></p>
+
+</div>
+
+<div class="question-block">
+<p><strong>Largeur totale avec border-box :</strong></p>
+
+<pre><code>
+300px
+</code></pre>
+
+<p>La largeur reste fixe : <strong>300px</strong></p>
+
+</div>
+
+<div class="question-block">
+
+<p><strong>Reset universel recommandé :</strong></p>
+
+<pre><code>
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+</code></pre>
+
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>2.2 Centrage d’un élément</h2>
+
+<div class="question-block">
+
+<p><strong>Centrage horizontal :</strong></p>
+
+<pre><code>
+.box {
+width: 600px;
+margin: 0 auto;
+}
+</code></pre>
+
+</div>
+
+<div class="question-block">
+
+<p><strong>Centrage horizontal + vertical :</strong></p>
+
+<pre><code>
+body {
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+</code></pre>
+
+</div>
+
+</section>
+
+</div>
+
+</body>
+</html>

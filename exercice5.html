@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercice 5 - Responsive Design</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== DEMO RESPONSIVE ===== */
+    .responsive-demo {
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 15px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .responsive-demo .container-demo {
+      width: 100%;
+      padding: 15px;
+    }
+
+    .responsive-demo .nav-menu-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .responsive-demo .nav-menu-demo a {
+      text-decoration: none;
+      background: #1d4ed8;
+      color: white;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .responsive-demo .content-demo {
+      display: block;
+    }
+
+    .responsive-demo .main-demo {
+      background: #eff6ff;
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 120px;
+      margin-bottom: 12px;
+    }
+
+    .responsive-demo .sidebar-demo {
+      display: none;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 120px;
+    }
+
+    /* ===== TABLETTE ===== */
+    @media (min-width: 768px) {
+      .responsive-demo .container-demo {
+        padding: 20px;
+      }
+
+      .responsive-demo .nav-menu-demo {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .responsive-demo .nav-menu-demo a {
+        flex: 1;
+        text-align: center;
+      }
+
+      .responsive-demo .content-demo {
+        display: flex;
+        gap: 15px;
+      }
+
+      .responsive-demo .main-demo {
+        flex: 2;
+        margin-bottom: 0;
+      }
+
+      .responsive-demo .sidebar-demo {
+        display: block;
+        flex: 1;
+      }
+    }
+
+    /* ===== DESKTOP ===== */
+    @media (min-width: 1024px) {
+      .responsive-demo .container-demo {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 25px;
+      }
+
+      .responsive-demo .nav-menu-demo {
+        justify-content: flex-start;
+      }
+
+      .responsive-demo .nav-menu-demo a {
+        flex: 0 0 auto;
+      }
+
+      .responsive-demo .content-demo {
+        gap: 20px;
+      }
+
+      .responsive-demo .main-demo {
+        flex: 3;
+      }
+
+      .responsive-demo .sidebar-demo {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container exercise-page">
+    <a class="back-link" href="index.html">← Retour à l’accueil</a>
+
+    <header class="hero">
+      <h1>Exercice 5 : Responsive Design</h1>
+      <p>Approche Mobile First avec media queries tablette et desktop</p>
+    </header>
+
+    <section class="card">
+      <h2>5.1 Mobile First</h2>
+
+      <div class="question-block">
+        <p><strong>Code de base mobile :</strong></p>
+<pre><code>/* Base mobile */
+.container {
+    width: 100%;
+    padding: 15px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.content {
+    display: block;
+}
+
+.sidebar {
+    display: none;
+}</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Media query pour tablette :</strong></p>
+<pre><code>@media (min-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .content {
+    display: flex;
+    gap: 15px;
+  }
+
+  .sidebar {
+    display: block;
+    flex: 1;
+  }
+
+  .main {
+    flex: 2;
+  }
+}</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Media query pour desktop :</strong></p>
+<pre><code>@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+  }
+
+  .nav-menu {
+    justify-content: flex-start;
+    gap: 15px;
+  }
+
+  .main {
+    flex: 3;
+  }
+
+  .sidebar {
+    flex: 1;
+  }
+}</code></pre>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Explication :</strong></p>
+        <p>
+          En approche <strong>Mobile First</strong>, on commence par écrire le style pour les petits écrans.
+          Ensuite, on ajoute des <code>media queries</code> avec <code>min-width</code> pour adapter la mise en page aux écrans plus grands.
+          Sur mobile, le menu est vertical et la sidebar est cachée.
+          Sur tablette, le menu devient horizontal et la sidebar apparaît.
+          Sur desktop, la page est mieux espacée et centrée avec une largeur maximale.
+        </p>
+      </div>
+
+      <div class="question-block">
+        <p><strong>Résultat visuel :</strong></p>
+
+        <div class="responsive-demo">
+          <div class="container-demo">
+            <nav class="nav-menu-demo">
+              <a href="#">Accueil</a>
+              <a href="#">Services</a>
+              <a href="#">Projets</a>
+              <a href="#">Contact</a>
+            </nav>
+
+            <div class="content-demo">
+              <main class="main-demo">
+                <h3>Contenu principal</h3>
+                <p>
+                  Cette zone représente le contenu principal de la page.
+                  Redimensionnez la fenêtre pour observer le comportement responsive.
+                </p>
+              </main>
+
+              <aside class="sidebar-demo">
+                <h3>Sidebar</h3>
+                <p>
+                  Cette barre latérale est cachée sur mobile et visible à partir de la tablette.
+                </p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

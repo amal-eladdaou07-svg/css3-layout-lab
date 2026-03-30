@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercice 7 - Transitions et animations</title>
+
+<style>
+
+body{
+font-family: Arial;
+padding: 30px;
+background: #f4f7fb;
+}
+
+/* =====================
+SECTION STYLE GENERAL
+===================== */
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* =====================
+7.1 BOUTON ANIMÉ
+===================== */
+
+.btn{
+background:#1d4ed8;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+
+transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover{
+background:#0f172a;
+
+transform: scale(1.1);
+}
+
+/* =====================
+7.2 SPINNER ANIMÉ
+===================== */
+
+.spinner{
+
+width:50px;
+height:50px;
+
+border:5px solid #cbd5e1;
+
+border-top:5px solid #1d4ed8;
+
+border-radius:50%;
+
+animation: spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+from{
+transform: rotate(0deg);
+}
+
+to{
+transform: rotate(360deg);
+}
+
+}
+
+code{
+background:#eef2ff;
+padding:5px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1>Exercice 7 : Transitions et animations</h1>
+
+
+<!-- =====================
+7.1 BOUTON ANIMÉ
+===================== -->
+
+<div class="section">
+
+<h2>7.1 Bouton animé</h2>
+
+<p><strong>Code HTML :</strong></p>
+
+<pre>
+&lt;button class="btn"&gt;Survoler&lt;/button&gt;
+</pre>
+
+
+<p><strong>Code CSS :</strong></p>
+
+<pre>
+.btn{
+background:#1d4ed8;
+transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover{
+background:#0f172a;
+transform: scale(1.1);
+}
+</pre>
+
+
+<p><strong>Explication :</strong></p>
+
+<p>
+La propriété <code>transition</code> permet de créer une animation progressive.
+Quand la souris passe sur le bouton (<code>:hover</code>), la couleur change
+et le bouton grandit légèrement avec <code>transform: scale()</code>.
+</p>
+
+
+<p><strong>Résultat :</strong></p>
+
+<button class="btn">Survoler</button>
+
+</div>
+
+
+
+<!-- =====================
+7.2 SPINNER
+===================== -->
+
+<div class="section">
+
+<h2>7.2 Animation de chargement (spinner)</h2>
+
+
+<p><strong>Code HTML :</strong></p>
+
+<pre>
+&lt;div class="spinner"&gt;&lt;/div&gt;
+</pre>
+
+
+<p><strong>Code CSS :</strong></p>
+
+<pre>
+.spinner{
+border-top:5px solid blue;
+animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+from{
+transform: rotate(0deg);
+}
+
+to{
+transform: rotate(360deg);
+}
+
+}
+</pre>
+
+
+<p><strong>Explication :</strong></p>
+
+<p>
+L'animation est créée avec <code>@keyframes</code>.
+Elle fait tourner le cercle en continu.
+La propriété <code>animation</code> applique cette rotation automatiquement.
+</p>
+
+
+<p><strong>Résultat :</strong></p>
+
+<div class="spinner"></div>
+
+</div>
+
+
+</body>
+</html>
